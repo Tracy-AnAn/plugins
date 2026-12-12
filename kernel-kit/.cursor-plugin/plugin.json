@@ -1,0 +1,32 @@
+{
+  "name": "kernel-kit",
+  "displayName": "Kernel Kit",
+  "description": "Linux kernel driver development skills. Crash forensics (oops/panic decode, symbolization, kdump/crash playbook) and kernel observability (ftrace/bpftrace/perf/kmemleak decision tree) with reproducible capture scripts. Companion plugin to pstack: the forensics playbooks' control skill for kernel surfaces.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Tracy-AnAn"
+  },
+  "homepage": "https://github.com/Tracy-AnAn/plugins",
+  "repository": "https://github.com/Tracy-AnAn/plugins",
+  "license": "MIT",
+  "keywords": [
+    "kernel",
+    "driver",
+    "oops",
+    "panic",
+    "ftrace",
+    "bpftrace",
+    "kdump",
+    "observability",
+    "forensics"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "kernel",
+    "drivers",
+    "debugging",
+    "observability",
+    "forensics"
+  ],
+  "skills": "./skills/"
+}

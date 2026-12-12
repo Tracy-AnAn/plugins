@@ -79,6 +79,11 @@
       "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence."
     },
     {
+      "name": "kernel-kit",
+      "source": "kernel-kit",
+      "description": "Linux kernel driver development skills: crash forensics (oops/panic decode and symbolization, kdump/crash playbook) and kernel observability (ftrace/bpftrace/perf/kmemleak decision tree) with reproducible capture scripts. Companion plugin to pstack."
+    },
+    {
       "name": "dyl-stack",
       "source": "dyl-stack",
       "description": "Dylan's agent style on top of pstack: root causes over symptom patches, The Algorithm before design, terse verified delivery, a PR review that fits in a paste, and Figma-to-UI with a visual judge."
