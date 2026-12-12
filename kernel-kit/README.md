@@ -1,0 +1,33 @@
+# kernel-kit
+
+Linux kernel driver development skills — the domain layer that [pstack](../pstack/README.md) leaves blank (its forensics playbooks speak cpuprofile and heap snapshots; this plugin speaks oops and ftrace).
+
+## Skills
+
+### oops-forensics
+
+Crash forensics for when the box already exploded. Capture-channel triage (serial console > netconsole > dmesg residue > kdump vmcore), oops/panic parsing (`oops_parse.py`: registers, call trace, bug type, involved module → symbolization command list), type discrimination (NULL deref / use-after-free / sleep-in-atomic / lockdep splat / soft lockup → hypothesis sets), and a kdump/crash command playbook (`bt` / `ps` / `mod` / `kmem`). Output is a cited forensics report that hands back to a bug-fix flow — no fix unless asked.
+
+```
+python3 skills/oops-forensics/scripts/oops_parse.py oops.txt --vmlinux vmlinux --execute
+```
+
+### ktrace
+
+Kernel observability for when nothing exploded yet but you need to see inside. Tool-selection decision tree: ftrace/trace-cmd (zero-dependency default) → bpftrace (dynamic probes) → perf (CPU profiling) → kmemleak/slabinfo (leaks) → lockdep/KASAN/KCSAN (compile-time facilities — debug kernel vs production kernel, don't hunt lockdep splats on a production build). All commands are declared read-only; heavy operations run on a DUT/VM, never the developer's daily machine. `trace-capture.py` standardizes an ftrace session (select events → capture N seconds → drop to disk → summarize) so every capture is replayable and diffable.
+
+```
+python3 skills/ktrace/scripts/trace_capture.py --events sched_switch,net_dev_xmit --seconds 5 --out trace.txt
+```
+
+Both skills open with a **doctor checklist**: symbolized vmlinux (`CONFIG_DEBUG_INFO=y`), DUT channel reachability, kdump+crash configured, serial/netconsole availability, tool install state. Inventory the levers before touching anything.
+
+## Design notes
+
+- Companion plugin to pstack: `runtime-forensics` needs a "control skill" for the live surface, `trace-forensics` needs the "right tool" for an existing artifact — on a kernel box, those are `ktrace` and `oops-forensics`. The playbooks' shape-based routing picks them up by description vocabulary (oops, panic, vmcore, ftrace, bpftrace, kmemleak, lockdep).
+- Environment-specific facts (DUT topology, netconsole binding constraints, board gating rules) deliberately live in the driver repo's project rules, not here — this plugin stays domain-generic.
+- Scripts are stdlib-only Python, unit-tested (`python3 -m unittest`), replayable by design.
+
+## Out of scope (deliberately)
+
+syzkaller fuzz infrastructure, LKP/0-day test farms, distro replacements for lockdep/KASAN — referenced, not built.
