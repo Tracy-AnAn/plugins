@@ -37,7 +37,7 @@ cd pstack/skills/poteto-mode/scripts && bun test                          # GitH
 - Runtime: `pstack/skills/poteto-mode/scripts/gitlab-watch-mr/` (REST v4 via curl, token by stdin header, never argv) + tri-forge resolution in the five delivery playbooks (gh / origin / GitLab).
 - Env: `GITLAB_HOST`, `GITLAB_TOKEN` (PAT; `read_api` for status-only, `api` to comment/merge). Self-signed TLS: `--insecure` / `--cacert` for curl, `NODE_EXTRA_CA_CERTS=~/certs/gitlab-ca.pem` for the MCP server (re-extract when the server cert renews).
 - **Token hygiene**: tokens live only in shell env (`~/.bashrc`) or chmod-600 files. `.mcp.json` uses the `${GITLAB_TOKEN}` placeholder and stays committable. Never put a token in CLAUDE.md, any `.md`, or a committed file.
-- MCP channel (ad-hoc ops only): `mcp-server-gitlab` (stdio). The watcher and delivery actions always stay on the CLI.
+- MCP channel (ad-hoc ops only): `mcp-gitlab` from `@zereight/mcp-gitlab` (stdio; the archived `@modelcontextprotocol/server-gitlab` returned empty tool schemas and was dropped). The watcher and delivery actions always stay on the CLI.
 
 ## Upstream sync caution
 
