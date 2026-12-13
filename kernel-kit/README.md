@@ -24,11 +24,11 @@ Both skills open with a **doctor checklist**: symbolized vmlinux (`CONFIG_DEBUG_
 
 ### kernel-c-review-checklist
 
-Arms the reviewer, not the writer. Six review dimensions for kernel and DPDK driver C code — atomic context, RCU pairing, barriers & lockless sharing, error paths, annotations, DPDK PMD burst-path specifics — with severity hints and a findings rule: every finding cites the source contract it violates (pairs with pstack's `principle-kernel-source-evidence`, indexed since pstack 0.15.53). Use it as your own review walkthrough, or paste the dimensions into interrogate/arena/swarm reviewer briefs when reviewing driver code.
+Arms the reviewer, not the writer. Five review dimensions for kernel driver C code — atomic context, RCU pairing, barriers & lockless sharing, error paths, annotations — with severity hints and a findings rule: every finding cites the source contract it violates (pairs with pstack's `principle-kernel-source-evidence`, indexed since pstack 0.15.53). Use it as your own review walkthrough, or paste the dimensions into interrogate/arena/swarm reviewer briefs. (DPDK PMD review dimensions live in the sibling `dpdk-kit` plugin.)
 
 ### kernel-c-best-practices
 
-The write-time counterpart: compiled contracts for the C that "violates silently, crash later" — allocation (GFP/context), locking, RCU publish/retire, barriers & doorbells, error-path unwinding, idioms, sparse annotations, DPDK burst/mbuf/mempool/ring specifics. Path-gated to `*.c`/`*.h` so it activates when you touch driver sources, split into per-domain references (`references/memory.md`, `concurrency.md`, `context-and-barriers.md`, `idioms-and-annotations.md`, `dpdk-pmd.md`). The tables hold the common case; per the `kernel-source-evidence` principle, specific doubts are still settled at the definition site.
+The write-time counterpart: compiled contracts for the kernel C that "violates silently, crash later" — allocation (GFP/context), locking, RCU publish/retire, barriers & doorbells, error-path unwinding, idioms, sparse annotations. Path-gated to `*.c`/`*.h` so it activates when you touch driver sources, split into per-domain references (`references/memory.md`, `concurrency.md`, `context-and-barriers.md`, `idioms-and-annotations.md`). The tables hold the common case; per the `kernel-source-evidence` principle, specific doubts are still settled at the definition site. (DPDK PMD contracts live in the sibling `dpdk-kit` plugin.)
 
 ## Design notes
 

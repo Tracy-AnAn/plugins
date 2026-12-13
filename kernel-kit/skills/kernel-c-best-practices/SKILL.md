@@ -1,6 +1,6 @@
 ---
 name: kernel-c-best-practices
-description: "Kernel and DPDK driver C best practices: compiled contracts for allocation (GFP/context), locking, RCU, memory barriers, error paths, idioms, sparse annotations, and DPDK PMD specifics. Use when reading or editing C sources of a kernel module or DPDK PMD — before writing code that allocates, locks, publishes pointers, or touches hardware."
+description: "Kernel driver C best practices: compiled contracts for allocation (GFP/context), locking, RCU, memory barriers, error paths, idioms, and sparse annotations. Use when reading or editing kernel-module C sources — before writing code that allocates, locks, publishes pointers, or touches hardware."
 paths: ["**/*.c", "**/*.h"]
 disable-model-invocation: true
 ---
@@ -17,7 +17,6 @@ Pick the domain you are touching and read that reference in full before writing:
 | add a lock, counter, or shared flag | [references/concurrency.md](./references/concurrency.md) |
 | defer work, or write cross-thread reads/writes and doorbells | [references/context-and-barriers.md](./references/context-and-barriers.md) |
 | use container_of, list_head, error pointers, section or sparse annotations | [references/idioms-and-annotations.md](./references/idioms-and-annotations.md) |
-| touch rx/tx bursts, mbufs, mempools, rings, or lcore-shared state (DPDK) | [references/dpdk-pmd.md](./references/dpdk-pmd.md) |
 
 ## The five that bite most often
 
@@ -28,3 +27,5 @@ Pick the domain you are touching and read that reference in full before writing:
 5. **Cross-thread flags are `READ_ONCE`/`WRITE_ONCE`**: bare volatile or unsynchronized reads work in test and tear in production.
 
 Reviewing rather than writing? Use the `kernel-c-review-checklist` skill — same contracts, phrased as findings dimensions with severity hints.
+
+DPDK PMD contracts (burst paths, mbuf ownership, mempool caches, rings, IOVA) live in the **dpdk-kit** plugin (`dpdk-pmd-best-practices`) — userspace polling model is a different domain with its own kit.
