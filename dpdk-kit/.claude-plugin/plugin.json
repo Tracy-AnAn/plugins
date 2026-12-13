@@ -1,0 +1,22 @@
+{
+  "name": "dpdk-kit",
+  "description": "DPDK PMD development skills: compiled contracts for burst paths, mbuf lifetime, mempool caches, rings, memory/IOVA, ethdev registration, and cross-version guards — plus review dimensions for DPDK PMD C code. Companion plugin to kernel-kit: userspace polling-model driver work has its own domain.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Tracy-AnAn"
+  },
+  "homepage": "https://github.com/Tracy-AnAn/plugins",
+  "repository": "https://github.com/Tracy-AnAn/plugins",
+  "license": "MIT",
+  "keywords": [
+    "dpdk",
+    "pmd",
+    "driver",
+    "mbuf",
+    "burst",
+    "mempool",
+    "ethdev",
+    "userspace"
+  ],
+  "skills": "./skills/"
+}

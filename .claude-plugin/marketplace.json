@@ -19,6 +19,11 @@
       "name": "kernel-kit",
       "source": "./kernel-kit",
       "description": "Linux kernel driver development skills: crash forensics (oops/panic decode and symbolization, kdump/crash playbook) and kernel observability (ftrace/bpftrace/perf/kmemleak decision tree) with reproducible capture scripts. Companion plugin to pstack."
+    },
+    {
+      "name": "dpdk-kit",
+      "source": "./dpdk-kit",
+      "description": "DPDK PMD development skills: compiled contracts for burst paths, mbuf lifetime, mempool caches, rings, memory/IOVA, ethdev registration, and cross-version guards — plus review dimensions for DPDK PMD C code. Companion plugin to kernel-kit."
     }
   ]
 }
