@@ -1,13 +1,13 @@
 ---
 name: kernel-c-review-checklist
-description: "Review dimensions for kernel and DPDK driver C code: atomic-context violations, RCU pairing, memory-barrier placement, error-path correctness, sparse/type annotations, DPDK burst-path specifics. Use for /kernel-c-review-checklist, when reviewing kernel-module or DPDK PMD C code, or as the dimensions injected into interrogate/arena/swarm review briefs for driver code. Every finding must cite kernel or DPDK source evidence."
+description: "Review dimensions for kernel driver C code: atomic-context violations, RCU pairing, memory-barrier placement, error-path correctness, sparse/type annotations. Use for /kernel-c-review-checklist, when reviewing kernel-module C code, or as the dimensions injected into interrogate/arena/swarm review briefs for kernel driver code. Every finding must cite kernel source evidence."
 ---
 
 # Kernel-C review checklist
 
-**Arms the reviewer, not the writer.** Two modes: walk each dimension against the diff in your own review, or paste the dimensions into a multi-model review brief (interrogate / arena / swarm) as the review rubric. Dimensions are findings *prompts*, not conclusions — a dimension that fires must be evidenced before it becomes a finding.
+**Arms the reviewer, not the writer.** (DPDK PMD review dimensions live in the **dpdk-kit** plugin, `dpdk-pmd-review-checklist`.) Two modes: walk each dimension against the diff in your own review, or paste the dimensions into a multi-model review brief (interrogate / arena / swarm) as the review rubric. Dimensions are findings *prompts*, not conclusions — a dimension that fires must be evidenced before it becomes a finding.
 
-**Findings rule** (per the `kernel-source-evidence` principle): every finding cites kernel or DPDK source (file + symbol) that defines the violated contract. "Looks wrong" without a cited contract is a question, not a finding. Reviewers without source access are limited to dimensions they can evidence from the diff itself.
+**Findings rule** (per the `kernel-source-evidence` principle): every finding cites kernel source (file + symbol) that defines the violated contract. "Looks wrong" without a cited contract is a question, not a finding. Reviewers without source access are limited to dimensions they can evidence from the diff itself.
 
 ## Dimensions
 
@@ -24,7 +24,7 @@ description: "Review dimensions for kernel and DPDK driver C code: atomic-contex
 ### 3. Barriers & lockless sharing
 - `smp_wmb()` (or `READ_ONCE/WRITE_ONCE`) between data write and doorbell/flag write that publishes it
 - cross-thread flags read with `READ_ONCE`, never bare volatile
-- lockless ring indices: producer/consumer update order matches the documented contract of the ring (kernel `kfifo`/DPDK `rte_ring` semantics — cite the implementation)
+- lockless ring indices: producer/consumer update order matches the documented contract of the ring (kernel `kfifo` semantics — cite the implementation)
 
 ### 4. Error paths
 - unwinding frees in reverse order of acquisition; shared error labels don't double-free
@@ -36,19 +36,14 @@ description: "Review dimensions for kernel and DPDK driver C code: atomic-contex
 - `__iomem` on MMIO dereferences (no raw pointer arithmetic on unmapped types)
 - endian types (`__le16/32`, `__bitwise`) converted on every boundary crossing
 
-### 6. DPDK PMD specifics
-- rx/tx burst path: no blocking, no locks contended per-packet; per-queue state lockless or sharded
-- mbuf ownership: deferred free / Tx fallback queue handled; nothing leaks on error burst return
-- mempool cache semantics respected (single-consumer per cache); `rte_malloc` vs memzone choice fits lifetime
-
 ## Severity hints
 
 | Dimension class | Default severity |
 |---|---|
 | 1 / 3 (atomic violation, barrier miss) | blocker — corruption or hang risk |
 | 2 / 4 (RCU break, error-path leak/UAF) | high |
-| 5 / 6 (annotation, PMD convention) | fix or justify in the MR |
+| 5 (annotation convention) | fix or justify in the MR |
 
 ## Injection into multi-model review
 
-When running interrogate / arena / swarm on driver code: paste dimensions 1–6 and the findings rule into the reviewer brief verbatim, and state which source trees reviewers may consult (repo-local datasheet extracts, kernel/DPDK tree paths). Reviewers without source access review from the diff alone and mark unevidenced items as questions.
+When running interrogate / arena / swarm on driver code: paste dimensions 1–5 and the findings rule into the reviewer brief verbatim, and state which source trees reviewers may consult (repo-local datasheet extracts, kernel tree paths). Reviewers without source access review from the diff alone and mark unevidenced items as questions.
