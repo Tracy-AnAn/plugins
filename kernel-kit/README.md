@@ -22,6 +22,10 @@ python3 skills/ktrace/scripts/trace_capture.py --events sched_switch,net_dev_xmi
 
 Both skills open with a **doctor checklist**: symbolized vmlinux (`CONFIG_DEBUG_INFO=y`), DUT channel reachability, kdump+crash configured, serial/netconsole availability, tool install state. Inventory the levers before touching anything.
 
+### kernel-c-review-checklist
+
+Arms the reviewer, not the writer. Six review dimensions for kernel and DPDK driver C code — atomic context, RCU pairing, barriers & lockless sharing, error paths, annotations, DPDK PMD burst-path specifics — with severity hints and a findings rule: every finding cites the source contract it violates (pairs with pstack's `principle-kernel-source-evidence`, indexed since pstack 0.15.53). Use it as your own review walkthrough, or paste the dimensions into interrogate/arena/swarm reviewer briefs when reviewing driver code.
+
 ## Design notes
 
 - Companion plugin to pstack: `runtime-forensics` needs a "control skill" for the live surface, `trace-forensics` needs the "right tool" for an existing artifact — on a kernel box, those are `ktrace` and `oops-forensics`. The playbooks' shape-based routing picks them up by description vocabulary (oops, panic, vmcore, ftrace, bpftrace, kmemleak, lockdep).
