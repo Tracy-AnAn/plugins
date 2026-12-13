@@ -1,7 +1,7 @@
 {
   "name": "kernel-kit",
   "description": "Linux kernel driver development skills. Crash forensics (oops/panic decode, symbolization, kdump/crash playbook) and kernel observability (ftrace/bpftrace/perf/kmemleak decision tree) with reproducible capture scripts. Companion plugin to pstack: the forensics playbooks' control skill for kernel surfaces.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Tracy-AnAn"
   },
